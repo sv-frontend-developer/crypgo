@@ -1,0 +1,15 @@
+@use 'helpers' as *;
+
+.container {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  @include laptop {
+    padding-inline: var(--container-padding-x);
+  }
+}
+
+.visible-mobile {
+  @include mobile-above {
+    display: none !important;
+  }
+}

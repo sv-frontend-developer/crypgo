@@ -1,0 +1,19 @@
+@use '../helpers' as *;
+
+.rotate-text {
+  animation-name: rotate-text;
+  animation-duration: 20s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-delay: 2s;
+
+  @keyframes rotate-text {
+    0% {
+      rotate: 0deg;
+    }
+    
+    100% {
+      rotate: 360deg;
+    }
+  }
+}

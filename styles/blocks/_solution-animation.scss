@@ -1,0 +1,59 @@
+@use '../helpers' as *;
+
+.back-coin {
+  opacity: 0;
+  transform: rotateY(-45deg);
+  filter: blur(0);
+
+  &.is-active {
+    animation-name: appearance-back-coin;
+    animation-duration: 1.3s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes appearance-back-coin {
+    to {
+      opacity: 1;
+      transform: rotateY(0deg);
+      filter: blur(rem(2));
+    }
+  }
+}
+
+.screen {
+  opacity: 0;
+
+  &.is-active {
+    animation-name: appearance-screen;
+    animation-duration: 0.3s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes appearance-screen {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.forward-coin {
+  opacity: 0;
+  transform: rotateY(-45deg);
+  transform-origin: center;
+
+  &.is-active {
+    animation-name: appearance-forward-coin;
+    animation-duration: 1.3s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes appearance-forward-coin {
+    to {
+      opacity: 1;
+      transform: rotateY(0deg);
+    }
+  }
+}

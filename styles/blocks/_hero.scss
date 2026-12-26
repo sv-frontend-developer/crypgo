@@ -1,0 +1,171 @@
+@use '../helpers' as *;
+
+.hero {
+  padding-top: fluid(80, 20);
+
+  &__body {
+    display: flex;
+    column-gap: fluid(40, 10);
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+      row-gap: rem(40);
+    }
+  }
+
+  &__content {
+    width: 51%;
+
+    @include mobile {
+      width: 100%;
+    }
+
+    &-title {
+      width: fit-content;
+      display: flex;
+      padding: rem(6) rem(16);
+      border: var(--border);
+      border-radius: rem(20);
+      color: var(--primary-color-1);
+      background-color: var(--primary-color-01);
+    }
+
+    &-large-text {
+      padding-block: rem(12);
+      text-transform: capitalize;
+    }
+
+    &-paragraph {
+      max-width: rem(500);
+      padding-bottom: fluid(40, 20);
+    }
+
+    &-button {
+      width: fit-content;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__preview {
+    position: relative;
+
+    @include mobile {
+      translate: 10%;
+    }
+
+    &-main-image {
+      position: relative;
+      width: fluid(584, 288);
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--black-color-1) linear-gradient(180deg, hsla(221, 100%, 3%, 0) 73%, var(--black-color-1) 100%);
+
+        animation-name: visible-main-bg;
+        animation-duration: 1s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+
+        @keyframes visible-main-bg {
+          to {
+            background: transparent linear-gradient(180deg, hsla(221, 100%, 3%, 0) 73%, var(--black-color-1) 100%);
+          }
+        }
+      }
+
+      
+    }
+
+    &-rotate-text,
+    &-gradient-card,
+    &-circle-procent {
+      position: absolute;
+    }
+
+    &-rotate-text {
+      top: 0;
+      left: 0;
+      width: fluid(96, 76);
+      opacity: 0;
+
+      animation-name: visible-rotate-text;
+      animation-duration: 1s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
+
+      @keyframes visible-rotate-text {
+        to {
+          opacity: 1;
+        }
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        width: rem(26);
+        height: rem(26);
+        background-image: url('../../icons/gradient-star.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
+
+    &-gradient-card {
+      bottom: 28%;
+      left: 0;
+      width: fluid(228, 130);
+      opacity: 0;
+
+      animation-name: visible-circle-procent;
+      animation-duration: 1s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
+      animation-delay: 1s;
+
+      @keyframes visible-circle-procent {
+        to {
+          opacity: 1;
+        }
+      }
+
+      img {
+        border-radius: rem(10);
+      }
+    }
+
+    &-circle-procent {
+      top: 8%;
+      right: 18%;
+      width: fluid(114, 80);
+      padding-top: rem(4);
+      border-radius: rem(10);
+      background-color: var(--white-color-01);
+      backdrop-filter: blur(rem(12));
+      -webkit-backdrop-filter: blur(rem(12));
+      opacity: 0;
+
+      animation-name: visible-circle-procent;
+      animation-duration: 1s;
+      animation-timing-function: ease-in-out;
+      animation-fill-mode: forwards;
+      animation-delay: 0.5s;
+
+      @keyframes visible-circle-procent {
+        to {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

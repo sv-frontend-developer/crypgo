@@ -1,0 +1,29 @@
+@use '../helpers' as *;
+
+.button {
+  color: var(--black-color-1);
+  font-weight: 600;
+  background-color: var(--primary-color-1);
+  padding: rem(13) rem(24);
+  border: rem(1) solid var(--primary-color-1);;
+  border-radius: rem(12);
+
+  @include hover {
+    background-color: var(--black-color-1);
+  }
+
+  &-right-arrow, &-left-arrow {
+    column-gap: rem(8);
+    align-self: center;
+
+    svg {
+      stroke: var(--black-color-1);
+    }
+
+    @include hover {
+      svg {
+        stroke: var(--primary-color-1);
+      }
+    }
+  }
+}

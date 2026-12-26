@@ -1,0 +1,23 @@
+@use '../helpers' as *;
+
+.icon-link {
+  svg {
+    rect {
+      fill: var(--white-color-01);
+    }
+
+    path {
+      fill: var(--white-color-1);
+    }
+
+    @include hover {
+      rect {
+        fill: var(--primary-color-1);
+      }
+
+      path {
+        fill: var(--black-color-1);
+      }
+    }
+  }
+}

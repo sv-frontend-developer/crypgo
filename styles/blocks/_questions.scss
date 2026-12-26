@@ -1,0 +1,23 @@
+@use '../helpers' as *;
+
+.questions {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &-title, &-subtitle {
+      padding-bottom: fluid(12, 10);
+    }
+
+    &-paragraph {
+      padding-bottom: fluid(40, 20);
+      color: var(--white-color-06);
+    }
+
+    &-wrapper {
+      width: 100%;
+      max-width: rem(990);
+    }
+  }
+}

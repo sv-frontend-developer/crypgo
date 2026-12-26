@@ -1,0 +1,45 @@
+@use '../helpers' as *;
+
+.burger-button {
+  width: rem(44);
+  height: rem(44);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: rem(10);
+  column-gap: rem(8);
+  background-color: transparent;
+  border: none;
+  z-index: 250;
+
+  &.is-active {
+    .burger-button-line {
+      &:first-child {
+        rotate: 45deg;
+        transform-origin: 0;
+        translate: 0.3em -0.05em;
+      }
+
+      &:nth-child(2) {
+        rotate: -45deg;
+      }
+
+      &:last-child {
+        width: 0;
+      }
+    }
+  }
+
+  &-line {
+    width: 100%;
+    height: rem(2);
+    border-radius: rem(2);
+    background-color: var(--white-color-1);
+    transition-duration: var(--transition-duration);
+
+    &:last-child {
+      width: 100%;
+      align-self: flex-end;
+    }
+  }
+}

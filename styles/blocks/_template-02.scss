@@ -1,0 +1,108 @@
+@use '../helpers' as *;
+
+.template-02 {
+  &__body {
+    display: flex;
+    align-items: center;
+    gap: rem(40);
+
+    @include mobile-above {
+      padding-top: fluid(80, 40);
+    }
+
+    @include mobile {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    &-poster {
+      display: flex;
+      width: 80%;
+
+      @include mobile {
+        width: 100%;
+      }
+
+      &-image {
+        width: 100%;
+        height: rem(500);
+        object-fit: cover;
+        opacity: 0;
+
+        &.is-active {
+          animation-name: appearence-template-image;
+          animation-duration: 0.5s;
+          animation-timing-function: ease-in-out;
+          animation-fill-mode: forwards;
+        }
+
+        @keyframes appearence-template-image {
+          to {
+            opacity: 1;
+          }
+        }
+
+        @include mobile {
+          object-fit: cover;
+          height: auto;
+        }
+      }
+    }
+
+    &-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-title {
+      padding-bottom: fluid(12, 10);
+    }
+
+    &-subtitle {
+      padding-bottom: fluid(12, 10);
+    }
+
+    &-paragraph {
+      padding-bottom: fluid(40, 20);
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-item {
+      display: flex;
+      align-items: center;
+      column-gap: fluid(16, 12);
+      opacity: 0;
+
+      &.is-active {
+        animation-name: appearence-template-item;
+        animation-duration: 0.5s;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: forwards;
+        animation-delay: 0.2s;
+      }
+
+      @keyframes appearence-template-item {
+        to {
+          opacity: 1;
+        }
+      }
+
+      &:first-child {
+        padding-bottom: fluid(20, 16);
+      }
+
+      &:nth-child(2) {
+        padding-block: fluid(20, 16);
+        border-block: var(--border);
+      }
+
+      &:last-child {
+        padding-top: fluid(20, 16);
+      }
+    }
+  }
+}

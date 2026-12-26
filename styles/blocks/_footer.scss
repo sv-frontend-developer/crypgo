@@ -1,0 +1,138 @@
+@use '../helpers' as *;
+
+.footer {
+  &__body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: rem(20);
+    padding-bottom: fluid(80, 40);
+    border-bottom: rem(1) solid var(--white-color-02);
+
+    &-content-text {
+      width: 58%;
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(24, 20);
+
+      @include mobile {
+        width: 100%;
+      }
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: start;
+      row-gap: fluid(24, 20);
+    }
+  }
+
+  &__paragraph {
+    max-width: rem(350);
+
+    @include mobile {
+      max-width: rem(500);
+    }
+  }
+
+  &__actions {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    column-gap: rem(10);
+
+    @include mobile {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  &__menu {
+    @include mobile-above {
+      display: contents;
+    }
+
+    &-links {
+      min-width: rem(135);
+    }
+
+    &-title {
+      padding-bottom: rem(12);
+    }
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(8);
+    }
+
+    &-link {
+      color: var(--white-color-06);
+    }
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(20);
+    }
+  }
+
+  &__download {
+    min-width: rem(135);
+    display: flex;
+    flex-direction: column;
+
+    &-title {
+      padding-bottom: rem(12);
+    }
+
+    &-platforms {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(16, 10);
+    }
+
+    &-image {
+      width: 100%;
+      border: rem(1) solid transparent;
+      border-radius: rem(6);
+      transition-duration: var(--transition-duration);
+
+      @include hover {
+        border: rem(1) solid var(--primary-color-1);
+      }
+    }
+
+    @include mobile {
+      width: 50%;
+      justify-content: start;
+
+      &-title, &-platforms {
+        width: fit-content;
+        align-self: center;
+      }
+
+      &-image {
+        max-width: rem(135);
+      }
+    }
+  }
+
+  &__copyright {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-block: fluid(40, 20);
+
+    &-paragraph {
+      font-size: var(--extra-small-font);
+      color: var(--white-color-04);
+    }
+  }
+}

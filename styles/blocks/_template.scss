@@ -1,0 +1,44 @@
+@use '../helpers' as *;
+
+.template {
+  &__body {
+    display: flex;
+    justify-content: space-between;
+    column-gap: rem(10);
+
+    @include tablet {
+      flex-direction: column;
+      row-gap: rem(20);
+
+      &-button {
+        align-self: flex-start;
+      }
+    }
+
+    &.card {
+      width: calc(100vw - (var(--container-padding-x) * 2));
+      padding: fluid(60, 40);
+      background-image: url('../../images/template/bg.png');
+      background-repeat: no-repeat;
+      background-position: 115% 50%;
+      background-size: 40% 220%;
+
+      @include tablet {
+        background-size: 60% 220%;
+      }
+
+      @include mobile {
+        background-image: none;
+        padding: rem(20);
+      }
+    }
+
+    &-title {
+      padding-bottom: rem(10);
+    }
+
+    &-subtitle {
+      max-width: rem(480);
+    }
+  }
+}

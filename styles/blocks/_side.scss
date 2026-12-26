@@ -1,0 +1,105 @@
+@use '../helpers' as *;
+
+.side {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: fluid(80, 40);
+
+    &-title, &-subtitle {
+      padding-bottom: fluid(12, 10);
+    }
+
+    &-paragraph {
+      max-width: rem(440);
+      text-align: center;
+      color: var(--white-color-06);
+      padding-bottom: fluid(40, 20);
+    }
+  }
+
+  &__banner {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    column-gap: rem(10);
+
+    @include tablet {
+      justify-content: space-between;
+    }
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(40);
+    }
+
+    &-mobile-appearance {
+      width: 100%;
+      height: fluid(200, 80);
+      background-image: url('../../images/side/banner-bg.png');
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: 0 125%;
+
+      @include mobile-above {
+        display: none;
+      }
+    }
+
+    &-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      column-gap: rem(10);
+      row-gap: rem(40);
+      flex-wrap: wrap;
+
+      @include mobile-above {
+        display: contents;
+      }
+    }
+
+    &.card {
+      background-color: transparent;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+
+      @include mobile-above {
+        background-color: var(--white-color-005);
+        padding: fluid(20, 16);
+        border: var(--border);
+        border-radius: rem(16);
+        padding: fluid(60, 20);
+        background-image: url('../../images/side/banner-bg.png');
+        background-repeat: no-repeat;
+        background-position: 50% 60%;
+        background-size: 100% 50%;
+      }
+    }
+
+    &-item {
+      width: 100%;
+      max-width: rem(240);
+      min-width: rem(230);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &-title {
+      padding-top: rem(20);
+    }
+
+    &-subtitle {
+      padding-top: rem(8);
+      color: var(--white-color-06);
+      text-align: center;
+    }
+  }
+}

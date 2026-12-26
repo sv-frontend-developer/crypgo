@@ -1,0 +1,29 @@
+@use 'helpers' as *;
+
+:root {
+  --primary-color-1: hsl(124, 57%, 75%);
+  --primary-color-01: hsl(124, 57%, 75%, 0.1);
+
+  --black-color-1: hsl(221, 100%, 3%);
+  --black-color-01: hsl(221, 100%, 3%, 0.1);
+
+  --white-color-1: hsl(0, 0%, 100%);
+  --white-color-08: hsl(0, 0%, 100%, 0.8);
+  --white-color-06: hsl(0, 0%, 100%, 0.6);
+  --white-color-04: hsl(0, 0%, 100%, 0.4);
+  --white-color-02: hsl(0, 0%, 100%, 0.2);
+  --white-color-01: hsl(0, 0%, 100%, 0.1);
+  --white-color-005: hsl(0, 0%, 100%, 0.05);
+
+  --border: #{rem(1)} solid var(--white-color-01);
+
+  --font: 'DM Sans', sans-serif;
+  --extra-small-font: #{rem(14)};
+
+  --container-width: #{rem(1200)};
+  --container-padding-x: #{rem(16)};
+
+  --transition-duration: 0.3s;
+
+  --padding-block: #{rem(72)};
+}

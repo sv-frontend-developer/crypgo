@@ -1,0 +1,76 @@
+@use '../helpers' as *;
+
+.accordion {
+  padding: rem(20);
+  background-color: var(--white-color-005);
+  border-radius: rem(10);
+
+  &__details {
+    &[open] {
+      .accordion__title {
+        &::before, &::after {
+          background-color: var(--white-color-1);
+        }
+
+        &::after {
+          rotate: 0;
+        }
+      }
+
+      & + .accordion__content {
+        grid-template-rows: 1fr;
+      }
+    }
+  }
+
+  &__summary {
+    list-style: none;
+    cursor: pointer;
+
+    @include hover {
+      color: var(--primary-color-1);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__title {
+    position: relative;
+    padding-right: rem(50);
+    transition-duration: var(--transition-duration);
+
+    &::before, &::after {
+      @include abs-y;
+
+      content: '';
+      right: 0;
+      width: rem(16);
+      height: rem(2);
+      background-color: var(--primary-color-1);
+      border-radius: rem(1);
+      transition-duration: var(--transition-duration);
+    }
+
+    &::after {
+      rotate: 90deg;
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition-duration: var(--transition-duration);
+
+    &-inner {
+      overflow: hidden;
+    }
+
+    &-body {
+      --offsetTop: #{fluid(24, 26)};
+
+      padding-top: var(--offsetTop);
+    }
+  }
+}

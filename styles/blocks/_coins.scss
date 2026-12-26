@@ -1,0 +1,70 @@
+@use '../helpers' as *;
+
+.coins {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+
+    &-title {
+      padding-bottom: fluid(12, 10);
+    }
+
+    &-subtitle {
+      padding-bottom: fluid(40, 20);
+    }
+  }
+
+  &__list {
+    width: 100%;
+    display: flex;
+    overflow-x: scroll;
+    overflow-y: hidden;
+
+    user-select: none;
+
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include laptop {
+      width: 100vw;
+      padding-left: calc((100vw - 100%) / 2);
+      padding-right: calc((100vw - 100%) / 2);
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--container-padding-x);
+    }
+
+    &-wrapper {
+      display: flex;
+      width: max-content;
+      column-gap: fluid(24, 16);
+    }
+
+    &-item {
+      flex: 0 0 rem(180);
+      @include flex-start;
+      row-gap: rem(16);
+      scroll-snap-align: start;
+    }
+
+    &-title {
+      font-size: var(--extra-small-font);
+      color: var(--white-color-06);
+    }
+
+    &-group {
+      @include flex-start;
+      row-gap: rem(4);
+
+      &-gray-currency {
+        text-transform: uppercase;
+        color: var(--white-color-06);
+        padding-left: rem(4);
+      }
+    }
+  }
+}

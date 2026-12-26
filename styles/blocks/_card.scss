@@ -1,0 +1,8 @@
+@use '../helpers' as *;
+
+.card {
+  background-color: var(--white-color-005);
+  padding: fluid(20, 16);
+  border: var(--border);
+  border-radius: rem(16);
+}

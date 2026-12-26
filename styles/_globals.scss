@@ -1,0 +1,92 @@
+@use 'helpers' as *;
+
+html {
+  overflow-x: hidden;
+  
+  &.is-lock {
+    overflow: hidden;
+  }
+
+  [id] {
+    scroll-margin-top: fluid(110, 80);
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--white-color-1);
+  line-height: 1.4em;
+  background-color: var(--black-color-1);
+
+  @include fluid-text(16, 14);
+}
+
+main {
+  flex-grow: 1;
+}
+
+section:where([class]):not(.template) {
+  padding-bottom: fluid(80, 40);
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  line-height: 1.2em;
+  font-weight: 500;
+}
+
+h1, .h1 {
+  @include fluid-text(72, 30);
+}
+
+h2, .h2 {
+  @include fluid-text(40, 28);
+}
+
+h3, .h3 {
+  @include fluid-text(32, 24);
+}
+
+h4, .h4 {
+  @include fluid-text(28, 18);
+}
+
+h5, .h5 {
+  @include fluid-text(20, 18);
+}
+
+h6, .h6 {
+  @include fluid-text(16, 16);
+}
+
+a,
+button,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a {
+  color: inherit;
+  user-select: none;
+
+  @include hover {
+    color: var(--primary-color-1);
+  }
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  outline: rem(2) dashed var(--primary-color-1);
+  outline-offset: rem(4);
+  transition-duration: 0s !important;
+}
