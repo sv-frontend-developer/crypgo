@@ -1,0 +1,34 @@
+@use '../helpers' as *;
+
+.error {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__image, &__subtitle {
+    padding-bottom: rem(16);
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__title {
+    text-align: center;
+    padding-bottom: rem(10);
+  }
+
+  &__subtitle {
+    text-align: center;
+  }
+
+  &__button {
+    svg {
+      rotate: 180deg;
+    }
+  }
+}

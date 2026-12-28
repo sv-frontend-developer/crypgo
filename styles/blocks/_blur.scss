@@ -1,0 +1,6 @@
+@use '../helpers' as *;
+
+.is-blur {
+  filter: blur(rem(10));
+  pointer-events: none;
+}

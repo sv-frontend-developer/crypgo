@@ -1,0 +1,16 @@
+@use '../helpers' as *;
+
+.mark {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: rem(8);
+    left: rem(8);
+    width: rem(4);
+    height: rem(4);
+    border-radius: rem(2);
+    background-color: var(--white-color-06);
+  }
+}

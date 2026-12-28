@@ -1,0 +1,77 @@
+@use '../helpers' as *;
+
+.terms {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(40, 20);
+
+    &-header {
+      display: flex;
+      flex-direction: column;
+      row-gap: rem(4);
+
+      &-subtitle {
+        color: var(--white-color-06);
+      }
+    }
+
+    &-intro {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(12, 10);
+
+      &-paragraph {
+        color: var(--white-color-06);
+      }
+    }
+  }
+
+  &__block {
+    &-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(40, 20);
+    }
+
+    &-item {
+      &-title {
+        padding-bottom: fluid(24, 20);
+      }
+    }
+  }
+
+  &__subblock {
+    &-list {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(24, 20);
+    }
+
+    &-item {
+      display: flex;
+      flex-direction: column;
+      row-gap: fluid(12, 10);
+
+      &-title {
+        font-size: rem(18);
+      }
+
+      &-subtitle {
+        color: var(--white-color-06);
+      }
+
+      &-list {
+        color: var(--white-color-06);
+      }
+
+      &-item {
+        &.mark {
+          display: flex;
+          align-items: flex-start;
+          padding-left: rem(20);
+        }
+      }
+    }
+  }
+}

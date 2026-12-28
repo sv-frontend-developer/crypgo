@@ -1,7 +1,7 @@
 class Slider {
   selectors = {
     root: '[data-js-slider]',
-  }
+  };
 
   constructor() {
     this.rootElement = document.querySelector(this.selectors.root);
@@ -9,7 +9,7 @@ class Slider {
     this.bindEvents();
   }
 
-  wheelScrollSlider = (event) => {
+  wheelScrollSlider = event => {
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
       return;
     }
@@ -32,14 +32,20 @@ class Slider {
 
     this.rootElement.scrollBy({
       left: event.deltaY,
-      behavior: 'auto'
+      behavior: 'auto',
     });
-  }
+  };
 
   bindEvents() {
-    this.rootElement.addEventListener('wheel', (event) => {
-      this.wheelScrollSlider(event);
-    }, { passive: false });
+    if (!this.rootElement) return;
+
+    this.rootElement.addEventListener(
+      'wheel',
+      event => {
+        this.wheelScrollSlider(event);
+      },
+      { passive: false },
+    );
   }
 }
 

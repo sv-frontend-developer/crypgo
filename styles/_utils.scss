@@ -3,6 +3,7 @@
 .container {
   max-width: var(--container-width);
   margin-inline: auto;
+  
   @include laptop {
     padding-inline: var(--container-padding-x);
   }

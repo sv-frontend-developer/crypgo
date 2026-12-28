@@ -9,6 +9,7 @@
   border-radius: rem(12);
 
   @include hover {
+    color: var(--primary-color-1);
     background-color: var(--black-color-1);
   }
 

@@ -1,0 +1,27 @@
+@use '../helpers' as *;
+
+.policy {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(40, 20);
+  }
+
+  &__title {
+    padding-bottom: rem(4);
+  }
+
+  &__subtitle {
+    color: var(--white-color-06);
+  }
+
+  &__block  {
+    display: flex;
+    flex-direction: column;
+    row-gap: fluid(12, 6);
+
+    &-paragraph {
+      color: var(--white-color-06);
+    }
+  }
+}

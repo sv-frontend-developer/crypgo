@@ -24,6 +24,8 @@ class AppearanceContent {
   }
 
   playAnimation = (image) => {
+    if (!image) return;
+    
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach(entrie => {
         if (entrie.isIntersecting) {

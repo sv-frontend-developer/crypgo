@@ -2,13 +2,13 @@
 
 html {
   overflow-x: hidden;
-  
+
   &.is-lock {
     overflow: hidden;
   }
 
   [id] {
-    scroll-margin-top: fluid(110, 80);
+    scroll-margin-top: fluid(110, 100);
   }
 }
 
@@ -27,6 +27,10 @@ body {
 main {
   flex-grow: 1;
 }
+
+header, main, footer {
+  transition-duration: var(--transition-duration);
+} 
 
 section:where([class]):not(.template) {
   padding-bottom: fluid(80, 40);
